@@ -1,0 +1,65 @@
+<section class="panel" *ngIf="open" [@drop]>
+  <div class="grid">
+
+    <div class="row">
+      <label class="lbl">Type</label>
+      <select class="control" [(ngModel)]="filters.type">
+        <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label class="lbl">Category</label>
+      <select class="control" [(ngModel)]="filters.category">
+        <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label class="lbl">Status</label>
+      <div class="radios">
+        <label class="radio">
+          <input type="radio" name="status" value="active" [(ngModel)]="filters.status" />
+          <span>Active</span>
+        </label>
+        <label class="radio">
+          <input type="radio" name="status" value="archived" [(ngModel)]="filters.status" />
+          <span>Archived</span>
+        </label>
+        <label class="radio">
+          <input type="radio" name="status" value="all" [(ngModel)]="filters.status" />
+          <span>All</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="row">
+      <label class="lbl">Date</label>
+      <input type="date" class="control" [(ngModel)]="filters.date" />
+    </div>
+
+    <div class="row">
+      <label class="lbl">Tags</label>
+      <div class="checks">
+        <label class="check">
+          <input type="checkbox" [(ngModel)]="filters.tags.important" />
+          <span>Important</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" [(ngModel)]="filters.tags.mine" />
+          <span>Mine</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" [(ngModel)]="filters.tags.shared" />
+          <span>Shared</span>
+        </label>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="actions">
+    <button type="button" class="btn ghost" (click)="reset()">Reset</button>
+    <button type="button" class="btn primary" (click)="apply()">Apply filters</button>
+  </footer>
+</section>

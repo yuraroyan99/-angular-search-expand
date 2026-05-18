@@ -1,0 +1,46 @@
+<ng-container *ngIf="expanded$ | async as e"></ng-container>
+
+<header class="bar" [class.searching]="(expanded$ | async)">
+  <!-- Logo -->
+  <a class="logo" href="#" aria-label="Home">
+    <span class="logo-mark">F</span>
+    <span class="logo-text">FUSION</span>
+  </a>
+
+  <!-- Primary navigation (hidden while searching) -->
+  <nav class="nav" *ngIf="!(expanded$ | async)" [@navCollapse]>
+    <a class="nav-item" href="#" *ngFor="let item of nav">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path fill="currentColor" [attr.d]="item.icon" />
+      </svg>
+      <span>{{ item.label }}</span>
+    </a>
+  </nav>
+
+  <!-- Search bar grows into this flexible slot -->
+  <div class="search-slot" [class.grow]="(expanded$ | async)">
+    <app-search-bar></app-search-bar>
+  </div>
+
+  <!-- Action icons (hidden while searching to free up space) -->
+  <div class="actions" *ngIf="!(expanded$ | async)" [@navCollapse]>
+    <button class="act" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1l-.4-2.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L4.6 11a7.8 7.8 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5Z"/></svg>
+    </button>
+    <button class="act badge" aria-label="Notifications">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2Zm6-6v-5a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1Z"/></svg>
+      <i class="dot">3</i>
+    </button>
+    <button class="avatar" aria-label="Profile">OD</button>
+  </div>
+</header>
+
+<!-- Filter panel drops below the header when search is focused -->
+<app-filter-panel [open]="!!(expanded$ | async)"></app-filter-panel>
+
+<!-- Click-away overlay -->
+<div
+  class="overlay"
+  *ngIf="(expanded$ | async)"
+  (click)="closeOnOverlay()"
+></div>

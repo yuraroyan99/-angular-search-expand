@@ -1,0 +1,185 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: var(--header-h);
+  padding: 0 clamp(12px, 3vw, 32px);
+  background: var(--brand);
+  color: #fff;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #fff;
+  flex: 0 0 auto;
+}
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--accent);
+  font-weight: 700;
+  font-size: 16px;
+}
+.logo-text {
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 18px;
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+.nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+}
+
+/* ---------- Search slot ---------- */
+.search-slot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  transition: flex-basis 0.32s ease;
+
+  app-search-bar {
+    display: flex;
+    flex: 0 1 auto;
+  }
+
+  &.grow {
+    flex: 1 1 auto;
+
+    app-search-bar {
+      flex: 1 1 auto;
+    }
+  }
+}
+
+/* ---------- Actions ---------- */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.act {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+.dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.avatar {
+  width: 34px;
+  height: 34px;
+  margin-left: 6px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  background: #0d4a8f;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- Overlay ---------- */
+.overlay {
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  background: rgba(15, 25, 45, 0.28);
+  z-index: 20;
+  animation: fade 0.2s ease;
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ============================================================
+   DESKTOP — 1440px: full nav + icons, search collapsed pill
+   ============================================================ */
+@media (min-width: 769px) {
+  .bar.searching .search-slot {
+    margin: 0;
+  }
+}
+
+/* ============================================================
+   MOBILE — 414px: logo + search + avatar only, nav hidden
+   ============================================================ */
+@media (max-width: 768px) {
+  .bar {
+    gap: 10px;
+    padding: 0 12px;
+  }
+  .logo-text {
+    display: none;
+  }
+  .nav {
+    display: none; /* primary nav moves behind a menu on small screens */
+  }
+  .search-slot {
+    flex: 1 1 auto;
+  }
+  .actions {
+    gap: 0;
+  }
+  .act:first-child {
+    display: none; /* hide settings on narrow screens */
+  }
+}

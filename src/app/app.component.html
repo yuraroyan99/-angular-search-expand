@@ -1,0 +1,18 @@
+<app-header></app-header>
+
+<main class="page">
+  <h1>Workspace</h1>
+  <p>
+    Click the search icon in the header. The search field expands with an
+    animation and the filter panel drops down beneath the bar. Click the
+    overlay or the search icon again to collapse.
+  </p>
+
+  <div class="cards">
+    <div class="card" *ngFor="let n of [1,2,3,4,5,6]">
+      <div class="thumb"></div>
+      <h3>Item {{ n }}</h3>
+      <span>Sample content card</span>
+    </div>
+  </div>
+</main>
